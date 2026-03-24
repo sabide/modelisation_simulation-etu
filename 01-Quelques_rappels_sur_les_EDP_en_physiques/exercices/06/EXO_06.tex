@@ -1,0 +1,63 @@
+\begin{exercice}[Conditions périodiques pour l’équation des ondes (C++)]
+
+On considère l’équation des ondes 1D sur une corde de longueur $\ell$ :
+\[
+\partial_{tt}^2 u(x,t)-c^2\,\partial_{xx}^2 u(x,t)=0,
+\qquad x\in[0,\ell],\ t>0,
+\]
+avec des \textbf{conditions périodiques en espace} :
+\[
+u(0,t)=u(\ell,t),\qquad \partial_x u(0,t)=\partial_x u(\ell,t),
+\]
+et des données initiales
+\[
+u(x,0)=u_0(x),\qquad \partial_t u(x,0)=u_1(x).
+\]
+
+On suppose que $u_0$ et $u_1$ sont périodiques de période commune $\ell$.
+
+\begin{enumerate}
+\item Montrer que la solution $u(x,t)$ est périodique :
+\begin{itemize}
+\item en espace, de période $\ell$ ;
+\item en temps, de période $\ell/c$.
+\end{itemize}
+
+\item Justifier l’algorithme numérique suivant (schéma explicite centré, conditions périodiques).
+
+\begin{itemize}
+\item À partir des données initiales, on définit :
+\[
+u_j^0=u_0(x_j),\qquad
+u_j^1=u_j^0+\Delta t\,u_1(x_j).
+\tag{1.44}
+\]
+\item Pour $n\ge 1$, on calcule :
+\[
+u_j^{n+1}=2(1-s^2)u_j^{n}+s^2\big(u_{j-1}^{n}+u_{j+1}^{n}\big)-u_j^{n-1},
+\qquad
+s=\frac{c\,\Delta t}{\Delta x}.
+\tag{1.45}
+\]
+\end{itemize}
+
+\item Écrire un programme en C++ réalisant cet algorithme avec conditions périodiques
+(c’est-à-dire en identifiant $u_{-1}^n=u_{N_x-1}^n$ et $u_{N_x}^n=u_0^n$).
+
+\item Exécuter le programme pour une corde de longueur $\ell=1$ et une vitesse $c=2$.
+On choisit
+\[
+u_0(x)=\sin(2\pi x)+\frac{1}{4}\sin(10\pi x),\qquad u_1(x)=0,
+\]
+ce qui correspond à une corde initialement au repos.
+Quelle est la période temporelle de la solution ?
+
+\item Pour $N_x=50$ points de discrétisation en espace et $N_t=50$ pas de temps pour une période,
+représenter la solution exacte et les solutions numériques obtenues après une et deux périodes.
+Vérifier que le schéma préserve la périodicité de la solution.
+
+Faire la même étude pour $N_x=51$. Commenter.
+
+\end{enumerate}
+
+\end{exercice}

@@ -1,0 +1,12 @@
+# Fdb version 4
+["pdflatex"] 1772401127 "EXO_03.tex" "build/EXO_03.pdf" "EXO_03" 1772401127 2
+  "/usr/local/texlive/2023/texmf-dist/web2c/texmf.cnf" 1677365944 40745 87bb86a62d462f93a1efc6b0c65c872e ""
+  "/usr/local/texlive/2023/texmf-var/web2c/pdftex/pdflatex.fmt" 1708242818 7883464 ac76c3e0c47ebc9b93e41d8cff5ffce5 ""
+  "/usr/local/texlive/2023/texmf.cnf" 1678822455 577 1b2b1af17af2508fb20dd85783af4050 ""
+  "EXO_03.tex" 1772399289 3470 59388cd3fef5ab465562eb0e73bb5e1a ""
+  "build/EXO_03.aux" 1772401127 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
+  (generated)
+  "build/EXO_03.aux"
+  "build/EXO_03.log"
+  "build/EXO_03.pdf"
+  (rewritten before read)

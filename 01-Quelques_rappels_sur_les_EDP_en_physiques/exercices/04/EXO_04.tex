@@ -1,0 +1,47 @@
+    \begin{exercice}[Solution exacte de l’équation des ondes sur la droite réelle]
+
+    On considère l’équation des ondes sur une corde infinie :
+    \[
+    \partial_{tt}^2 u(x,t)-c^2\,\partial_{xx}^2 u(x,t)=0,\qquad (x,t)\in\mathbb{R}\times\mathbb{R}^+,
+    \]
+    munie des conditions initiales
+    \[
+    u(x,0)=u_0(x),\qquad \partial_t u(x,0)=u_1(x).
+    \tag{1.38}
+    \]
+
+    On introduit le changement de variables
+    \[
+    X=ax+bt,\qquad T=gx+mt,\qquad a,b,g,m\in\mathbb{R},
+    \tag{1.29}
+    \]
+    et on définit la fonction $U$ par $U(X,T)=u(x,t)$.
+
+    \begin{enumerate}
+    \item Exprimer $\partial_{tt}^2 u$ et $\partial_{xx}^2 u$ en fonction des dérivées partielles de $U$.
+    En déduire une équation aux dérivées partielles vérifiée par $U(X,T)$.
+
+    \item Simplifier l’équation obtenue en choisissant
+    \[
+    m=cg,\qquad b=-ca.
+    \]
+    Montrer qu’il existe deux fonctions d’une variable $F$ et $G$ telles que
+    \[
+    U(X,T)=F(X)+G(T).
+    \]
+
+    \item En déduire que la solution générale de l’équation des ondes s’écrit sous la forme :
+    \[
+    u(x,t)=f(x-ct)+g(x+ct).
+    \]
+
+    \item En utilisant les conditions initiales \eqref{1.38}, montrer que la solution exacte est donnée par la formule de d’Alembert :
+    \[
+    u(x,t)=\frac{1}{2}\big(u_0(x-ct)+u_0(x+ct)\big)
+    +\frac{1}{2c}\int_{x-ct}^{x+ct}u_1(s)\,ds.
+    \tag{1.41}
+    \]
+
+    \end{enumerate}
+
+    \end{exercice}

@@ -1,0 +1,6 @@
+PWD /Users/abides/workdir/git/modelisation_simulation/01-Quelques_rappels_sur_les_EDP_en_physiques/exercices/03
+INPUT /usr/local/texlive/2023/texmf.cnf
+INPUT /usr/local/texlive/2023/texmf-dist/web2c/texmf.cnf
+INPUT /usr/local/texlive/2023/texmf-var/web2c/pdftex/pdflatex.fmt
+INPUT EXO_03.tex
+OUTPUT build/EXO_03.log

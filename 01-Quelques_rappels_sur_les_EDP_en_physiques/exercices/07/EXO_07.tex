@@ -1,0 +1,50 @@
+\begin{exercice}[Corde vibrante finie : solution exacte et approximation numérique]
+
+\begin{enumerate}
+\item Écrire et résoudre l’EDO vérifiée par chaque fonction $\widehat{u}_k$.
+
+\item Montrer que la solution exacte pour la corde vibrante finie est :
+\[
+u(x,t)=\sum_{k\in\mathbb{N}^*}
+\Big[
+A_k\cos\!\Big(\frac{k\pi}{\ell}ct\Big)
++
+B_k\sin\!\Big(\frac{k\pi}{\ell}ct\Big)
+\Big]\,f_k(x),
+\tag{1.47}
+\]
+avec
+\[
+A_k=\frac{2}{\ell}\int_{0}^{\ell}u_0(x)\,f_k(x)\,dx,
+\qquad
+B_k=\frac{2}{k\pi c}\int_{0}^{\ell}u_1(x)\,f_k(x)\,dx.
+\tag{1.48}
+\]
+En déduire la période en temps et en espace de la solution.
+
+\item Écrire un programme pour résoudre le problème de la corde vibrante finie
+en utilisant le schéma centré \eqref{1.42}.  
+On utilisera le programme développé à l’exercice précédent, en prenant garde
+d’utiliser les nouvelles conditions aux limites.
+
+Trouver la solution exacte correspondant aux conditions initiales suivantes :
+\[
+u_0(x)=\sin\!\Big(\frac{\pi}{\ell}x\Big)
++\frac{1}{4}\sin\!\Big(\frac{10\pi}{\ell}x\Big),
+\qquad
+u_1(x)=0.
+\tag{1.49}
+\]
+
+Tracer la solution exacte et la solution numérique pour plusieurs instants
+de temps sur une période.
+
+\medskip
+Données numériques :
+\[
+c=2,\qquad \ell=1,\qquad n_x=50,\qquad n_t=125.
+\]
+
+\end{enumerate}
+
+\end{exercice}

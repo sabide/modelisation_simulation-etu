@@ -1,0 +1,102 @@
+\begin{exercice}[Équation de convection : caractéristiques et schéma décentré]
+
+On considère l’équation de convection \eqref{1.27} avec la condition initiale \eqref{1.28} pour le cas $f(x,t)=0$.
+
+\begin{enumerate}
+\item On se propose d’abord de calculer la solution exacte. Pour cela, on introduit le changement de variables
+
+\[
+X=\alpha x+\beta t,\qquad T=\gamma x+\mu t,\qquad (\alpha,\beta,\gamma,\mu\in\mathbb{R})
+\tag{1.29}
+\]
+et définit la fonction $U$ par $U(X,T)=u(x,t)$.
+
+Ce changement de variables est-il bijectif ? Écrire l’EDP vérifiée par $U$.
+Que devient cette équation si on prend $\beta=-c\alpha$ ? Résoudre cette dernière équation.
+En déduire que la solution $u$ est constante sur les droites $(C_j)$ du plan $(x,t)$
+d’équations
+\[
+x=j+ct,\qquad j\in\mathbb{R}.
+\tag{1.30}
+\]
+
+\textbf{Définition 1.5} Les droites \eqref{1.30} sont appelées courbes caractéristiques
+de l’équation de convection \eqref{1.27}.
+
+\item On veut maintenant trouver la solution exacte \eqref{1.27}--\eqref{1.28} sur un intervalle
+réel $[a,b]$. On suppose que $c>0$. En traçant dans le plan $(x,t)$ les courbes caractéristiques
+$C_j$ pour $j\in[a,b]$, montrer que la solution $u(x,t)$ pour tout $x\in[a,b]$ et tout $t>0$
+est complètement déterminée par la condition initiale $u_0$ et une condition à la limite
+\[
+u(a,t)=w(t),\qquad \forall t>0.
+\tag{1.31}
+\]
+
+En déduire que pour un $T$ donné la solution exacte est :
+\[
+u(x,T)=
+\begin{cases}
+u_0(x-cT) & \text{si } x-cT>a,\\[2mm]
+w\!\left(T-\dfrac{x-a}{c}\right) & \text{si } x-cT<a.
+\end{cases}
+\tag{1.32}
+\]
+
+Remarquer que dans le cas où $u_0(a)\neq w(0)$, la solution est discontinue le long de la
+caractéristique $x-cT=a$. Déterminer le temps $T$ à partir duquel la condition initiale $u_0$
+est évacuée du domaine $[a,b]$, i.e. $u(x,t)$ s’exprime seulement en fonction de $w(t)$.
+Indiquer la condition à la limite à imposer pour pouvoir déterminer $u$ dans le cas $c<0$.
+
+\item Pour résoudre numériquement l’équation de convection \eqref{1.27} on définit une
+discrétisation en espace :
+\[
+x_j=a+j\,dx,\qquad dx=\frac{b-a}{J},\qquad j=0,1,\ldots,J,
+\tag{1.33}
+\]
+et une discrétisation en temps : pour $T>0$ fixé, on définit les instants intermédiaires
+\[
+t_n=n\,dt,\qquad dt=\frac{T}{N},\qquad n=0,1,\ldots,N.
+\tag{1.34}
+\]
+
+\item On suppose $c>0$ et on note $u_j^n$ une approximation de $u(x_j,t_n)$.
+Considérons l’algorithme numérique suivant pour le calcul de $u_j^n$ :
+\begin{itemize}
+\item Pour $n=0$ :
+\[
+u_j^0=u_0(x_j),\qquad j=0,1,\ldots,J.
+\]
+\item Pour $n=0,\ldots,N-1$ et $j=1,\ldots,J$ :
+\[
+u_j^{n+1}=u_j^n-\frac{c\,dt}{dx}\left(u_j^n-u_{j-1}^n\right).
+\tag{1.35}
+\]
+\item Pour $j=0$ :
+\[
+u_0^{n+1}=w(t_{n+1}).
+\]
+\end{itemize}
+
+\begin{enumerate}
+\item Justifier géométriquement que l’algorithme est bien posé si
+\[
+s=\frac{c\,dt}{dx}\le 1.
+\tag{1.36}
+\]
+\textbf{Définition 1.6} La relation \eqref{1.36} est la condition CFL
+(Courant--Friedrichs--Lewy).
+
+\item Écrire un programme utilisant cet algorithme pour résoudre l’équation de convection pour
+\[
+a=0,\quad b=1,\quad c=4,\quad f=0,\qquad u_0(x)=x,\qquad w(t)=\sin(10\pi t).
+\]
+Prendre $J=40$ et calculer $dt$ à partir de \eqref{1.36} avec $s=0.8$.
+Tracer les solutions obtenues après $n=10,20,30,40,50$ pas de temps.
+Comparer avec la solution exacte et commenter.
+
+Que se passe-t-il si on prend $s=1$ ? puis $s=1.1$ ? Expliquer.
+\end{enumerate}
+
+\end{enumerate}
+
+\end{exercice}

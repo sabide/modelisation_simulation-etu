@@ -1,0 +1,73 @@
+\begin{exercice}[EDO linéaire du 1er ordre : étude théorique et numérique (C++)]
+
+On considère le problème de Cauchy :
+\begin{equation*}
+\begin{cases}
+u'(t)+a(t)\,u(t)=f(t), \qquad t\in[t_0,t_1],\\
+u(t_0)=u_0,
+\end{cases}
+\tag{1.22}
+\end{equation*}
+où $u:[t_0,t_1]\to\mathbb{K}$, avec $\mathbb{K}=\mathbb{R}$ ou $\mathbb{C}$, et où $a$ et $f$ sont continues.
+
+\begin{enumerate}
+\item On pose $u(t)=e^{-at}v(t)$ (cas $a$ constant). 
+\begin{enumerate}
+\item Écrire l’équation différentielle vérifiée par $v$.
+\item Résoudre cette équation et en déduire que
+\[
+u(t)=e^{-at}\left(u_0+\int_{t_0}^{t} e^{as}\,f(s)\,ds\right).
+\tag{1.23}
+\]
+\end{enumerate}
+
+
+\item Pour $a$ et $f$ constants, déterminer $u(t)$ et calculer
+\[
+\lim_{t\to +\infty} u(t),
+\]
+en discutant selon le signe de $a$ (et le cas $a=0$).
+
+\item On prend maintenant $f=0$ et $a\in\mathbb{C}$ avec $\Re(a)=a_r>0$.
+Montrer que
+\[
+\lim_{t\to +\infty}u(t)=0.
+\]
+
+\item \textbf{Méthode d’Euler explicite.}
+Écrire une fonction C++ qui implémente le schéma d’Euler explicite pour l’EDO
+\[
+u'(t)=g(t,u),\qquad u(t_0)=u_0.
+\]
+Le prototype recommandé est :
+\begin{verbatim}
+std::vector<double> EulerExp(
+    const std::function<double(double,double)>& g,
+    double u0, double t0, double t1, int n
+);
+\end{verbatim}
+La fonction devra retourner le vecteur $(u_k)_{0\le k\le n}$ correspondant aux temps
+$t_k=t_0+k h$ avec $h=(t_1-t_0)/n$.
+
+Dans un programme principal, appeler \texttt{EulerExp} pour résoudre
+\[
+u'(t)+4u(t)=0,\qquad u(0)=1,
+\]
+sur $[0,3]$ avec :
+\[
+n=24\ (h=1/8)\qquad \text{puis}\qquad n=6\ (h=1/2).
+\]
+Tracer (ou sauvegarder dans un fichier) la solution exacte $u(t)=e^{-4t}$ et la solution numérique sur la même figure, puis commenter les résultats (précision, stabilité).
+
+\item \textbf{Méthode de Runge--Kutta d’ordre 4.}
+Implémenter la méthode RK4 dans une fonction \texttt{RKutta4} sur le modèle de \texttt{EulerExp} :
+\begin{verbatim}
+std::vector<double> RKutta4(
+    const std::function<double(double,double)>& g,
+    double u0, double t0, double t1, int n
+);
+\end{verbatim}
+Refaire le calcul pour $n=6$ $(h=1/2)$ et commenter les résultats en comparaison avec Euler explicite.
+\end{enumerate}
+
+\end{exercice}

@@ -1,0 +1,43 @@
+\begin{exercice}[Équation de la chaleur : résolution numérique]
+
+On considère le schéma explicite centré suivant pour l’équation de la chaleur :
+\[
+\frac{u_j^{n+1}-u_j^{n}}{\Delta t}
+- \kappa\,\frac{u_{j+1}^{n}-2u_j^{n}+u_{j-1}^{n}}{\Delta x^{2}}
+=0.
+\tag{1.59}
+\]
+
+La condition de stabilité du schéma est :
+\[
+\frac{\kappa\,\Delta t}{\Delta x^{2}}\le \frac{1}{2}.
+\tag{1.60}
+\]
+
+\begin{enumerate}
+\item Écrire un programme pour la résolution du problème de la propagation de la chaleur
+dans un mur d’épaisseur finie.  
+On prendra $\kappa=1$, $\ell=1$, $u_s=1$, $n_x=50$ points de discrétisation en espace et le pas de temps $\Delta t$
+donné par \eqref{1.60}.  
+
+Tracer la solution numérique pour différents instants de temps et comparer avec la solution exacte \eqref{1.58}
+(une bonne approximation de cette dernière est obtenue en prenant les 20 premiers nombres d’onde $k$).  
+
+Comparer également avec la solution \eqref{1.57} obtenue pour un domaine infini.  
+Commenter les résultats pour $t$ petit et pour $t$ grand.
+
+\item \textbf{Effet lissant.}  
+Reprendre le programme précédent pour $u_s=0$ et la condition initiale
+\[
+u_0(x)=u(x,0)=\sin\!\Big(\frac{\pi}{\ell}x\Big)
++\frac{1}{4}\sin\!\Big(\frac{10\pi}{\ell}x\Big).
+\tag{1.61}
+\]
+
+Comparer la solution numérique avec la solution analytique donnée par \eqref{1.58}.  
+Commenter par rapport au résultat obtenu pour l’équation des ondes avec la même condition initiale.  
+Décrire l’amortissement des ondes présentes dans la condition initiale.
+
+\end{enumerate}
+
+\end{exercice}

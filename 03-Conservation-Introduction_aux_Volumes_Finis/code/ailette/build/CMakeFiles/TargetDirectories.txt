@@ -1,0 +1,3 @@
+/Users/abides/Documents/Production/teaching/Cours_Modelisation/2025-2026/ModelisationNumerique_M1/VolumesFinis/code/ailette/build/CMakeFiles/ailette.x.dir
+/Users/abides/Documents/Production/teaching/Cours_Modelisation/2025-2026/ModelisationNumerique_M1/VolumesFinis/code/ailette/build/CMakeFiles/edit_cache.dir
+/Users/abides/Documents/Production/teaching/Cours_Modelisation/2025-2026/ModelisationNumerique_M1/VolumesFinis/code/ailette/build/CMakeFiles/rebuild_cache.dir

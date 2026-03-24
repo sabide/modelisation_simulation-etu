@@ -1,0 +1,21 @@
+\begin{exercice}[Exercice 1.2]
+
+Tracer sur une même figure les frontières des domaines de stabilité des schémas
+Euler explicite, RKutta2 et RKutta4, c’est-à-dire l’ensemble des points $z$ du plan
+tels que $|G(z)|=1$.  
+On pourra se restreindre au rectangle $[-4,1]\times[-4,4]$.
+
+\medskip
+\noindent\textbf{Version C++ :}
+\begin{enumerate}
+\item Écrire un programme C++ qui évalue, sur une grille régulière du plan complexe,
+les quantités $|G_E(z)|$, $|G_{RK2}(z)|$ et $|G_{RK4}(z)|$, où $z=x+\mathrm{i}y$,
+pour $(x,y)\in[-4,1]\times[-4,4]$.
+Les données seront exportées dans un fichier (par exemple au format CSV).
+
+\item À partir des données produites, tracer les courbes de niveau $|G(z)|=1$ sur une même figure.
+On pourra, par exemple, utiliser un script Python/\texttt{matplotlib} (fonction \texttt{contour})
+pour réaliser le tracé.
+\end{enumerate}
+
+\end{exercice}

@@ -1,0 +1,34 @@
+\begin{exercice}[Exercice 1.5 --- Schéma aux différences finies pour l’équation des ondes]
+
+On considère l’équation des ondes en dimension un :
+\[
+\partial_{tt}^2 u(x,t)-c^2\,\partial_{xx}^2 u(x,t)=0.
+\]
+
+On introduit une discrétisation uniforme en espace et en temps :
+\[
+x_j=a+j\,\Delta x,\qquad t_n=n\,\Delta t,
+\]
+et l’on note $u_j^n$ une approximation de $u(x_j,t_n)$.
+
+\begin{enumerate}
+\item Justifier le schéma numérique suivant (schéma centré en temps et en espace) :
+\[
+\frac{u_j^{n+1}-2u_j^{n}+u_j^{n-1}}{\Delta t^{2}}
+=
+c^{2}\,
+\frac{u_{j+1}^{n}-2u_j^{n}+u_{j-1}^{n}}{\Delta x^{2}}.
+\tag{1.42}
+\]
+
+\item Montrer que ce schéma est d’ordre deux en temps et d’ordre deux en espace
+(en utilisant des développements de Taylor, cf. aussi l’équation (1.10)).
+
+\item Étudier la stabilité du schéma (par exemple par analyse de Von Neumann) et montrer que la condition CFL s’écrit :
+\[
+s=\frac{|c|\,\Delta t}{\Delta x}\le 1.
+\]
+Comparer cette condition avec celle obtenue pour l’équation de convection.
+\end{enumerate}
+
+\end{exercice}
